@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Listen to music by Archbishop Emmah Isong." />
+    <meta name="theme-color" content="#0a0a09" />
+    <link rel="icon" type="image/png" href="assets/archbishop-emmah-logo.png" />
+    <link rel="stylesheet" href="pwa-install.css" />
+    <link rel="stylesheet" href="effects.css" />
+    <script src="navigation.js" defer></script>
+    <script src="effects.js" defer></script>
+    <script src="pwa-install.js" defer></script>
+    <title>Music | Archbishop Emmah Isong</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #0a0a09;
+        --cream: #f5f1e9;
+        --muted: #ddd6c9;
+        --gold: #d6ad50;
+        --bright-gold: #f4d98e;
+        --content-width: 1100px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+      body {
+        margin: 0;
+        background: var(--ink);
+        color: var(--cream);
+        font: 16px/1.55 Georgia, "Times New Roman", serif;
+      }
+      a { color: inherit; text-decoration: none; }
+      .site-header {
+        height: 64px;
+        background: #090909;
+        border-top: 2px solid #75551c;
+      }
+      .nav-wrap {
+        width: min(var(--content-width), calc(100% - 48px));
+        height: 100%;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand, .nav-links, .eyebrow, .menu-toggle {
+        font: 700 10px Arial, Helvetica, sans-serif;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+      .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--bright-gold); }
+      .brand-logo { width: 38px; height: 38px; object-fit: cover; border-radius: 50%; border: 1px solid rgba(244,217,142,.8); }
+      .brand-text { white-space: nowrap; }
+      .nav-links { display: flex; align-items: center; gap: 18px; font-size: 9px; font-weight: 500; letter-spacing: 1px; }
+      .nav-links a { transition: color 160ms ease; }
+      .nav-links a:hover, .nav-links a:focus-visible, .nav-links a[aria-current="page"] { color: var(--bright-gold); }
+      .menu-toggle { display: none; color: var(--bright-gold); background: #11100d; border: 1px solid #80632d; padding: 9px 11px; }
+      .hero {
+        padding: 72px 24px 76px;
+        text-align: center;
+        background: radial-gradient(ellipse at 50% 25%, rgba(120,85,34,.2), transparent 58%), linear-gradient(110deg,#0b0b0a,#14110c 55%,#0b0b0a);
+      }
+      .hero-inner { width: min(var(--content-width), 100%); margin: 0 auto; }
+      .eyebrow { margin: 0 0 12px; color: var(--gold); font-size: 10px; letter-spacing: 2.4px; }
+      h1, h2, p { margin-top: 0; }
+      h1 { margin-bottom: 14px; font-size: clamp(46px, 7vw, 76px); font-weight: 400; letter-spacing: -2px; line-height: 1.05; }
+      .hero-copy { max-width: 620px; margin: 0 auto; color: var(--muted); font-size: 17px; }
+      main { padding: 56px 24px 76px; }
+      .song-grid {
+        width: min(var(--content-width), 100%);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+      }
+      .song-card {
+        padding: clamp(20px, 4vw, 42px);
+        border: 1px solid #40311d;
+        background: linear-gradient(145deg, #171512, #0f0f0e 70%);
+        box-shadow: 0 24px 70px rgba(0,0,0,.28);
+      }
+      .song-card h2 { margin-bottom: 8px; color: var(--bright-gold); font-size: clamp(25px, 4vw, 35px); font-weight: 400; }
+      .song-credit { margin-bottom: 24px; color: var(--muted); }
+      .video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #050505; }
+      .video-frame video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: contain; }
+      .watch-link {
+        display: inline-flex;
+        min-height: 46px;
+        align-items: center;
+        justify-content: center;
+        margin-top: 22px;
+        padding: 12px 19px;
+        border: 1px solid #80632d;
+        color: var(--bright-gold);
+        font: 700 10px Arial, Helvetica, sans-serif;
+        letter-spacing: 1.3px;
+        text-transform: uppercase;
+        transition: background-color 180ms ease, box-shadow 180ms ease;
+      }
+      .watch-link:hover, .watch-link:focus-visible { background: rgba(214,173,80,.1); box-shadow: 0 0 20px rgba(214,173,80,.15); }
+      .site-footer { padding: 20px 24px; color: #9f998e; background: #090909; text-align: center; font: 10px Arial, Helvetica, sans-serif; }
+      .site-footer strong { color: var(--bright-gold); }
+      .menu-toggle:focus-visible, .nav-links a:focus-visible, .watch-link:focus-visible { outline: 2px solid var(--bright-gold); outline-offset: 3px; }
+      @media (max-width: 900px) {
+        .nav-wrap { width: calc(100% - 36px); }
+        .nav-links { gap: 11px; font-size: 8px; letter-spacing: .6px; }
+        .brand-text { max-width: 230px; white-space: normal; }
+      }
+      @media (max-width: 760px) {
+        .site-header { height: auto; min-height: 58px; }
+        .nav-wrap { position: relative; min-height: 58px; flex-wrap: wrap; gap: 10px; padding: 9px 0; }
+        .menu-toggle { display: inline-flex; }
+        .nav-links { display: none; flex-basis: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 4px 0 2px; border-top: 1px solid #302719; font-size: 10px; }
+        .js .nav-links:not(.is-open) { display: none; }
+        .nav-links a { padding: 11px 4px; border-bottom: 1px solid rgba(214,173,80,.13); }
+        .js .nav-links.is-open { display: flex; }
+        .hero { padding: 58px 22px 62px; }
+        main { padding: 38px 18px 56px; }
+        .song-grid { grid-template-columns: 1fr; gap: 16px; }
+      }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav-wrap" aria-label="Main navigation">
+        <a class="brand" href="index.html#top" aria-label="Life and Ministry of Archbishop Emmah Isong">
+          <img class="brand-logo" src="assets/archbishop-emmah-logo.png" alt="" />
+          <span class="brand-text">Life and Ministry of Archbishop Emmah Isong</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu">Menu</button>
+        <div class="nav-links" id="primary-navigation">
+          <a href="index.html#tribute">Home</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="music.html" aria-current="page">Music</a>
+          <a href="media.html">Media</a>
+          <a href="messages.html">Messages</a>
+          <a href="letter.html">Letter</a>
+          <a href="index.html#blessing">Blessing</a>
+        </div>
+      </nav>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-inner">
+        <p class="eyebrow">Music &amp; ministry</p>
+        <h1 id="page-title">Songs of Faith</h1>
+        <p class="hero-copy">Listen to a song shared by Archbishop Emmah Isong.</p>
+      </div>
+    </section>
+
+    <main>
+      <div class="song-grid" aria-label="Songs by Archbishop Emmah Isong">
+      <article class="song-card" aria-labelledby="song-title">
+        <p class="eyebrow">Featured song</p>
+        <h2 id="song-title">Kàpse Kapse</h2>
+        <p class="song-credit">Archbishop Emmah Isong featuring Soamusic</p>
+        <div class="video-frame">
+          <video controls playsinline preload="none" aria-label="Kàpse Kapse by Archbishop Emmah Isong featuring Soamusic">
+            <source src="assets/kapse-kapse-archbishop-emmah-isong-soamusic.mp4" type="video/mp4" />
+            Your browser does not support embedded video. Please use a modern browser to watch this song.
+          </video>
+        </div>
+      </article>
+      <article class="song-card" aria-labelledby="anieowo-title">
+        <p class="eyebrow">Song</p>
+        <h2 id="anieowo-title">Anieowo ’Kan Abasi</h2>
+        <p class="song-credit">Archbishop Emmah Isong · Official lyrics video</p>
+        <div class="video-frame">
+          <video controls playsinline preload="none" aria-label="Anieowo ’Kan Abasi by Archbishop Emmah Isong">
+            <source src="assets/anieowo-kan-abasi.mp4" type="video/mp4" />
+            Your browser does not support embedded video.
+          </video>
+        </div>
+      </article>
+      <article class="song-card" aria-labelledby="identity-title">
+        <p class="eyebrow">Song</p>
+        <h2 id="identity-title">Identity</h2>
+        <p class="song-credit">Archbishop Emmah Isong · Official lyrics video</p>
+        <div class="video-frame">
+          <video controls playsinline preload="none" aria-label="Identity by Archbishop Emmah Isong">
+            <source src="assets/identity-official-lyrics-video.mp4" type="video/mp4" />
+            Your browser does not support embedded video.
+          </video>
+        </div>
+      </article>
+      <article class="song-card" aria-labelledby="nigeria-title">
+        <p class="eyebrow">Song</p>
+        <h2 id="nigeria-title">Nigeria, an Overcomer</h2>
+        <p class="song-credit">Archbishop Dr. Emmah Isong</p>
+        <div class="video-frame">
+          <video controls playsinline preload="none" aria-label="Nigeria, an Overcomer by Archbishop Dr. Emmah Isong">
+            <source src="assets/nigeria-an-overcomer.mp4" type="video/mp4" />
+            Your browser does not support embedded video.
+          </video>
+        </div>
+      </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">Life and Ministry of Archbishop Emmah Isong</footer>
+  </body>
+</html>
