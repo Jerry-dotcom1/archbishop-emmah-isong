@@ -91,7 +91,7 @@
 .tilt-card { transform-style: preserve-3d; will-change: transform; }
 .magnetic-button { will-change: transform; }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .site-header .nav-wrap {
     position: relative;
     width: calc(100% - 32px);
@@ -107,10 +107,14 @@
 
   .site-header .brand { min-width: 0; max-width: calc(100% - 78px); }
   .site-header .brand-text {
-    max-width: calc(100vw - 126px);
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+    max-width: none;
+    overflow: visible;
+    white-space: normal;
+    overflow-wrap: normal;
+    text-overflow: clip;
+    font-size: clamp(8px, 2vw, 10px);
+    line-height: 1.35;
+    letter-spacing: 0.65px;
   }
 
   html.js .site-header .menu-toggle { display: inline-flex; }
